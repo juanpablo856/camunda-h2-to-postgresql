@@ -40,3 +40,7 @@ The target schema is expected to already exist (created by Camunda's own Postgre
 
 - Back up both databases before migrating. Test on a copy first.
 - Dumps and `*.mv.db` files are git-ignored on purpose: they contain process data.
+
+## License
+
+[MIT](LICENSE)
