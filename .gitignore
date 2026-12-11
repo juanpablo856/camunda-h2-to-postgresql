@@ -1,0 +1,10 @@
+# Test data / backups: never publish
+*.sql
+!disableConstraints.sql
+!func_system_combine_blob.sql
+*.mv.db
+*.trace.db
+
+# Build output and third-party jars
+/camundaH2ToPostgres
+*.jar
