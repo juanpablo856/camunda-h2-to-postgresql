@@ -214,9 +214,24 @@ func convertHexStrings(sql string) string {
 	return re.ReplaceAllString(sql, "E'\\\\x$1'")
 }
 
+// removeDoubleQuotes drops identifier quotes ("ACT_X") but keeps double quotes
+// inside '...' string literals, which are data (e.g. JSON variables).
+// An escaped quote (two single quotes) toggles twice, so it stays inside the literal.
 func removeDoubleQuotes(sql string) string {
-	re := regexp.MustCompile(`"([^"]+)"`)
-	return re.ReplaceAllString(sql, `$1`)
+	var b strings.Builder
+	b.Grow(len(sql))
+	inString := false
+	for i := 0; i < len(sql); i++ {
+		c := sql[i]
+		if c == '\'' {
+			inString = !inString
+		}
+		if c == '"' && !inString {
+			continue
+		}
+		b.WriteByte(c)
+	}
+	return b.String()
 }
 
 // Individual transformation functions
