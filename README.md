@@ -10,7 +10,7 @@ The target schema is expected to already exist (created by Camunda's own Postgre
 ## Requirements
 
 - Go 1.21+
-- Java + the [H2 jar](https://repo1.maven.org/maven2/com/h2database/h2/2.1.210/h2-2.1.210.jar) matching your Camunda H2 version
+- Java (`backup-command.sh` downloads and verifies the [H2 jar](https://repo1.maven.org/maven2/com/h2database/h2/2.1.210/h2-2.1.210.jar); use the H2 version matching your Camunda)
 - PostgreSQL with the Camunda schema created
 
 ## Usage

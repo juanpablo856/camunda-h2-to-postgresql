@@ -168,6 +168,7 @@ func processSQLChunk(chunk []string) string {
 		removeAlterTableStatements,
 		removeCreateIndexStatements,
 		removeDropAliasStatements,
+		removePublicSchemaPrefix, // must run before removeDoubleQuotes, which strips the quotes it matches on
 		removeDoubleQuotes,
 		convertHexStrings,
 		replaceCreateTempTable,
@@ -175,8 +176,6 @@ func processSQLChunk(chunk []string) string {
 		replaceDropTableIfExists,
 		commentOutCreateUser,
 		commentOutCreateAlias,
-		removePublicSchemaPrefix,
-		removeSchemaSuffix,
 		replaceVarbinary,
 	}
 
@@ -242,11 +241,7 @@ func commentOutCreateAlias(sql string) string {
 }
 
 func removePublicSchemaPrefix(sql string) string {
-	return strings.ReplaceAll(sql, "\"PUBLIC\".\"", "")
-}
-
-func removeSchemaSuffix(sql string) string {
-	return strings.ReplaceAll(sql, "\" VALUES", " VALUES")
+	return strings.ReplaceAll(sql, `"PUBLIC".`, "")
 }
 
 func replaceVarbinary(sql string) string {
